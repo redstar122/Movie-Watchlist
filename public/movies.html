@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Watchlist | Movie Watchlist</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header class="topbar">
+        <span class="brand">🎬 Movie Watchlist</span>
+        <div class="topbar-right">
+            <span id="greeting">Hello!</span>
+            <button id="signOutBtn" class="btn btn-light">Sign Out</button>
+        </div>
+    </header>
+
+    <main class="container">
+        <div id="message" class="message" role="alert" hidden></div>
+
+        <!-- ADD MOVIE -->
+        <section class="card">
+            <h2>Add a Movie</h2>
+            <form id="addMovieForm" class="add-form">
+                <div>
+                    <label for="title">Title *</label>
+                    <input type="text" id="title" placeholder="Inception" required>
+                </div>
+                <div>
+                    <label for="director">Director</label>
+                    <input type="text" id="director" placeholder="Christopher Nolan">
+                </div>
+                <div>
+                    <label for="releaseYear">Release year</label>
+                    <input type="number" id="releaseYear" placeholder="2010" min="1888" max="2100">
+                </div>
+                <div>
+                    <label for="genre">Genre</label>
+                    <input type="text" id="genre" placeholder="Sci-Fi, Action">
+                    <small class="hint">Separate genres with commas.</small>
+                </div>
+                <button type="submit" id="addBtn" class="btn btn-primary">Add Movie</button>
+            </form>
+        </section>
+
+        <!-- MOVIE LIST -->
+        <section class="card">
+            <h2>My Watchlist <span id="count" class="count"></span></h2>
+            <p id="emptyText" class="empty" hidden>No movies yet. Add your first one above!</p>
+            <ul id="movieList" class="movie-list"></ul>
+        </section>
+    </main>
+
+    <script src="js/movies.js"></script>
+</body>
+</html>

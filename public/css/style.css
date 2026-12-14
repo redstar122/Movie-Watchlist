@@ -1,0 +1,135 @@
+/* ===== Basic colors (one place to change the theme) ===== */
+:root {
+    --primary: #4338ca;
+    --primary-dark: #3730a3;
+    --bg: #f3f4f6;
+    --card: #ffffff;
+    --text: #1f2937;
+    --muted: #6b7280;
+    --border: #d1d5db;
+    --success-bg: #dcfce7;
+    --success-text: #166534;
+    --error-bg: #fee2e2;
+    --error-text: #991b1b;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+}
+
+h1, h2 { margin: 0 0 8px; }
+h1 { font-size: 1.6rem; }
+h2 { font-size: 1.2rem; }
+
+/* ===== Card ===== */
+.card {
+    background: var(--card);
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    margin-bottom: 20px;
+}
+
+/* ===== Sign In / Sign Up page layout ===== */
+.auth-page {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+}
+.auth-page .card { width: 100%; max-width: 420px; }
+.subtitle { color: var(--muted); margin: 0 0 16px; }
+.switch { text-align: center; margin: 16px 0 0; }
+.row { display: flex; gap: 12px; }
+.row > div { flex: 1; }
+
+/* ===== Forms ===== */
+label { display: block; font-weight: 600; margin: 12px 0 4px; }
+input[type="text"], input[type="email"], input[type="password"], input[type="number"] {
+    width: 100%;
+    padding: 10px 12px;
+    font-size: 1rem;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+}
+input:focus { outline: 3px solid #c7d2fe; border-color: var(--primary); }
+input.invalid { border-color: var(--error-text); }
+.hint { color: var(--muted); font-size: 0.85rem; }
+.checkbox { display: flex; align-items: center; gap: 8px; font-weight: normal; }
+
+/* ===== Buttons ===== */
+.btn {
+    padding: 10px 16px;
+    font-size: 1rem;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+.btn:disabled { opacity: 0.6; cursor: not-allowed; }
+.btn-primary { background: var(--primary); color: #fff; width: 100%; margin-top: 16px; }
+.btn-primary:hover:not(:disabled) { background: var(--primary-dark); }
+.btn-light { background: #fff; color: var(--primary); }
+.btn-small { padding: 6px 12px; font-size: 0.9rem; border: 1px solid var(--border); background: #fff; }
+.btn-small:hover { background: var(--bg); }
+.btn-danger { color: var(--error-text); }
+
+/* ===== Messages (feedback to the user) ===== */
+.message { padding: 10px 14px; border-radius: 8px; margin-bottom: 12px; }
+.message.success { background: var(--success-bg); color: var(--success-text); }
+.message.error { background: var(--error-bg); color: var(--error-text); }
+
+/* ===== Top bar (Watchlist page) ===== */
+.topbar {
+    background: var(--primary);
+    color: #fff;
+    padding: 12px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.brand { font-weight: 700; font-size: 1.1rem; }
+.topbar-right { display: flex; align-items: center; gap: 12px; }
+.container { max-width: 900px; margin: 24px auto; padding: 0 16px; }
+
+/* ===== Add movie form ===== */
+.add-form {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0 16px;
+}
+.add-form .btn-primary { grid-column: 1 / -1; }
+
+/* ===== Movie list ===== */
+.count { color: var(--muted); font-weight: normal; }
+.empty { color: var(--muted); }
+.movie-list { list-style: none; padding: 0; margin: 0; }
+.movie {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 0;
+    border-top: 1px solid var(--border);
+}
+.movie-title { font-weight: 700; }
+.movie-info { color: var(--muted); font-size: 0.9rem; }
+.movie-actions { display: flex; gap: 8px; flex-shrink: 0; }
+
+/* Status badge: uses text AND color so it is clear for everyone */
+.badge { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 0.8rem; margin-left: 6px; }
+.badge.towatch { background: #fef3c7; color: #92400e; }
+.badge.watched { background: var(--success-bg); color: var(--success-text); }
+
+/* ===== Mobile ===== */
+@media (max-width: 600px) {
+    .row, .movie { flex-direction: column; align-items: stretch; }
+    .row { gap: 0; }
+    .add-form { grid-template-columns: 1fr; }
+}
